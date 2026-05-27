@@ -1,40 +1,41 @@
-# Morgan Valley Radio Station Portal
+# 📻 Morgan Valley Radio Station Broadcast Portal
 
-The primary streaming and broadcast schedules portal for Morgan Valley Radio Station (MVRC). Tracks automated schedules, weather briefings, and stream files.
-
----
-
-## 🚀 Key Features
-* Tailored custom software architecture optimized for NelsonServer.
-* Robust configuration models with clean environment variable fallback systems.
-* Seamless integration with self-hosted bare repository networks and off-site cloud backups.
+The primary streaming dashboard and weekly programming grid portal for **Morgan Valley Radio Station (MVRC)**. Serves live audio streaming hooks and features custom neon glowing styling.
 
 ---
 
-## 🛠️ Technology Stack
-* **Core**: HTML5, Cyberpunk Neon styling, Web Audio API, WebSocket streaming integration
-* **Environment**: Linux Server deployment compatibility.
+## 🔬 Core Features & Architecture
+### 🎛️ Broadcast HUD Features
+* **Low-Latency Streaming Player**: Integrates with target radio stream sources, leveraging native HTML5 Web Audio components for smooth, uninterrupted playback.
+* **Neon HUD Design**: Cyberpunk-inspired aesthetic featuring active status indicators and animated equalizer bars that display live broadcast states.
+* **Programming Grids**: Modular schedule sections showcasing active time slots, featured hosts, and scheduled weather forecasts.
 
 ---
 
-## 📦 Local Installation & Setup
-
-1. Run locally using static web host: `python3 -m http.server 8000`
-2. Open `http://localhost:8000` in modern browser to test stream logs and grids.
+## 🛠️ Technology Stack & Environment
+* **Core Technologies**: Flask (Python), HTML5, CSS3, Web Audio API
+* **Deployment Workspace**: NelsonServer private self-hosted infrastructure.
 
 ---
 
-## 📡 NelsonServer Dual-Push Deployment Configuration
+## 📦 Setup & Local Installation
+1. Install Flask package: `pip install flask`
+2. Start streaming portal: `python3 app.py` (runs on default local port `4592`)
+3. Access through the reverse-proxied station domain or directly at `http://localhost:4592`
 
-This repository is configured with **automatic local & cloud synchronization**! 
+---
 
-* **Local bare repository**: `/srv/git/mvrc.git`
-* **GitHub remote**: `git@github.com:TannerNelson16/mvrc.git`
+## 📡 NelsonServer Dual-Push Configuration
 
-### Secure Dual-Push
-Whenever you run `git push origin`, it instantly and securely uploads your commits to **both** your local private bare repository on NelsonServer and your off-site GitHub account in a single step!
+This repository is permanently configured with a dual-remote pipeline:
+* **Local Bare Server Repository**: `/srv/git/mvrc.git`
+* **GitHub Repository**: `git@github.com:TannerNelson16/mvrc.git`
 
+### Unified Push
+Whenever you make commits, a single:
 ```bash
 git push origin main
 ```
-*Your secrets, `.env` config credentials, and local databases are protected locally in your `.gitignore` shield, ensuring only clean source code reaches GitHub.*
+instantly synchronizes your codebase with **both** your local private server and your GitHub account at the same time!
+
+*All private configuration credentials (`.env`), databases, and large media files are completely isolated locally via `.gitignore` shields, ensuring only pristine source code reaches GitHub.*
